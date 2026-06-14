@@ -58,6 +58,18 @@ app.add_middleware(
 # ---------------------------------------------------------------------------
 # Routes
 # ---------------------------------------------------------------------------
+@app.get("/")
+async def root():
+    return {
+        "app": "TranscribeFlow API",
+        "version": "1.0.0",
+        "status": "running",
+        "endpoints": {
+            "health": "/api/health",
+            "transcribe": "/api/transcribe",
+        },
+    }
+
 @app.get("/api/health")
 async def health():
     return {"status": "ok", "model_loaded": _model is not None}
